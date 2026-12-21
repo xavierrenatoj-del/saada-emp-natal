@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Empório da Salada | Natal</title>
+<meta name="claude:search" content="Site do restaurante Empório da Salada, no Tirol, em Natal. Tem animação de abertura com a folha da marca, um prato animado de salada com carne, cardápio completo por seções (frango, carne, camarão, salmão, atum, tilápia, dourado, sobremesas e bebidas), avaliações de clientes, botão para ver no mapa e WhatsApp flutuante. Verde escuro, branco e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--d:#0a2218;--g:#123b28;--o:#c8a04a;--bg:#fff;--bg2:#f5f2e8;--tx:#123b28;--mu:#506357;--ln:#dcd5bf;--gt:#8a6a1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1d15;--bg2:#0f261b;--tx:#f4f0e3;--mu:#b9c4bb;--ln:#24402f;--gt:#c8a04a}}
+:root[data-theme=dark]{--bg:#0b1d15;--bg2:#0f261b;--tx:#f4f0e3;--mu:#b9c4bb;--ln:#24402f;--gt:#c8a04a}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Montserrat,system-ui,sans-serif;font-weight:400;background:var(--bg);color:var(--tx);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.view{display:none}.view.on{display:block}
+.lfs{display:block}
+/* topo */
+.hd{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:env(safe-area-inset-top,0px) 5vw 0;height:calc(72px + env(safe-area-inset-top,0px));background:#0a2218;color:#fff}
+.lg{white-space:nowrap;display:flex;align-items:center;gap:.65rem;font-weight:900;font-size:1.05rem;letter-spacing:-.01em}
+.lg .lfs{width:20px;color:var(--o)}
+.hd nav{display:flex;gap:2.2rem;font-size:.85rem;font-weight:700}
+.hd nav a{opacity:.8;transition:color .3s,opacity .3s}.hd nav a:hover{opacity:1;color:var(--o)}
+.bt{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 1.8rem;border-radius:99px;font-weight:700;font-size:.92rem;border:2px solid var(--o);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,color .3s;cursor:pointer}
+.bt:hover{transform:translateY(-3px)}
+.bt.g{background:var(--o);color:var(--d)}
+.bt.l{color:#fff;background:transparent}.bt.l:hover{background:var(--o);color:var(--d)}
+.bt.dk{background:var(--g);border-color:var(--o);color:#fff}
+.bt.ol{color:var(--tx);border-color:var(--tx)}.bt.ol:hover{background:var(--tx);color:var(--bg)}
+.hd .bt{height:40px;padding:0 1.3rem;font-size:.82rem;white-space:nowrap}
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--d);color:#fff;padding:104px 0 56px 5vw;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.6fr);align-items:center;overflow:hidden}
+.wm{position:absolute;left:-9vw;bottom:-14vw;width:44vw;color:#fff;opacity:.035;pointer-events:none}
+.ht{position:relative;z-index:2;padding-right:2vw}
+h1{font-weight:900;font-size:clamp(2.5rem,5.4vw,5.2rem);line-height:1;letter-spacing:-.03em}
+.ht p{margin-top:1.7rem;max-width:33rem;line-height:1.7;color:#d3ddd5;font-size:1.02rem}
+.ac{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2.3rem}
+.ad{margin-top:2.6rem;padding-left:.9rem;border-left:3px solid var(--o);font-size:.85rem;font-weight:700;line-height:1.5}
+.ad span{display:block;font-weight:400;color:#b9c8bd}
+.art{position:relative;margin-right:1vw}
+.art::before{content:"";position:absolute;left:15%;right:15%;top:8%;bottom:8%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#1d5a3b,#123b28 62%);box-shadow:0 0 0 2px rgba(200,160,74,.5)}
+.art svg{position:relative;width:100%;display:block;overflow:visible}
+.plate{transform-origin:0 0}
+.go .plate{animation:pop 1.2s cubic-bezier(.2,.9,.3,1.15) .3s both}
+@keyframes pop{from{transform:scale(.35) rotate(-50deg);opacity:0}to{transform:none;opacity:1}}
+.go .d{animation:drop 1s cubic-bezier(.3,1.3,.5,1) var(--t) both}
+@keyframes drop{from{transform:translate(var(--x),-340px) rotate(calc(var(--r) - 90deg));opacity:0}30%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:1}}
+.go .f{animation:fly 1.3s cubic-bezier(.2,.8,.2,1) var(--t) both}
+@keyframes fly{from{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.u{opacity:0}
+.go .u{animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--i) both}
+/* seções */
+.wrap{padding:96px 5vw}
+.tz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw;align-items:start}
+h2{font-weight:900;font-size:clamp(2rem,4.2vw,3.6rem);line-height:1.04;letter-spacing:-.025em}
+.tz p{margin:1.3rem 0 2rem;color:var(--mu);max-width:28rem;line-height:1.7}
+.cats a{display:flex;justify-content:space-between;align-items:center;padding:1.15rem 0;border-bottom:1px solid var(--ln);font-weight:700;font-size:1.25rem;transition:padding .35s cubic-bezier(.2,.7,.2,1),color .3s}
+.cats a:first-child{border-top:1px solid var(--ln)}
+.cats a::after{content:"";width:10px;height:10px;border:solid var(--o);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.cats a:hover{padding-left:1rem;color:var(--gt)}
+.rev{background:var(--d);color:#fff}
+.rev h2{max-width:32rem}
+.qs{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:6vw;margin-top:3.2rem}
+.q1{background:var(--g);border-radius:28px;padding:clamp(1.6rem,3.4vw,3rem)}
+.q1 p{font-weight:700;font-size:clamp(1.3rem,2.3vw,2rem);line-height:1.38}
+.qr{display:flex;flex-direction:column;gap:2.4rem;border-left:2px solid var(--o);padding-left:clamp(1.2rem,3vw,2.5rem);justify-content:center}
+.qr p{font-size:1.15rem;line-height:1.6}
+.au{margin-top:1.4rem;font-weight:700}
+.au span{display:block;color:var(--o);letter-spacing:.2em;font-size:1.05rem;margin-bottom:.3rem}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.v{opacity:1;transform:none}
+.loc{background:var(--bg2);position:relative;overflow:hidden}
+.loc .in{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:5vw;align-items:end}
+.loc h2{font-size:clamp(2.2rem,5.2vw,4.8rem)}
+.loc h2 span{display:block}
+.loc .tel{margin-top:1.4rem;color:var(--mu);line-height:1.7}
+.loc .ac{margin:0}
+.loc .w{position:absolute;right:-6vw;top:-5vw;width:30vw;color:var(--tx);opacity:.05}
+footer{background:var(--d);color:#b9c8bd;padding:2.2rem 5vw;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem}
+footer .lg{color:#fff;font-size:1rem}
+.wa{position:fixed;right:max(18px,3vw);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;width:62px;height:62px;border-radius:50%;background:var(--o);color:var(--d);display:grid;place-items:center;box-shadow:0 6px 22px rgba(0,0,0,.35);transition:transform .3s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:currentColor}
+/* cardápio */
+.mh{position:relative;background:var(--d);color:#fff;padding:150px 5vw 64px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:4vw;align-items:end;overflow:hidden}
+.mh h1{font-size:clamp(3.4rem,12vw,9.5rem);line-height:.9}
+.mh p{color:#cbd8ce;line-height:1.7;max-width:24rem;position:relative}
+.mh .wm{left:auto;right:-8vw;top:-3vw;bottom:auto;width:30vw;opacity:.05}
+.chips{position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:20;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:.5rem;overflow-x:auto;padding:.85rem 5vw;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1.5px solid var(--ln);background:transparent;color:var(--tx);border-radius:99px;padding:.5rem 1.1rem;font-weight:700;font-size:.82rem;transition:background .3s,color .3s,border-color .3s}
+.chips button:hover{border-color:var(--o)}
+.chips button.a{background:var(--g);color:#fff;border-color:var(--o)}
+.sec{display:grid;grid-template-columns:minmax(150px,2fr) minmax(0,9fr);gap:4vw;padding:72px 5vw;border-bottom:1px solid var(--ln);scroll-margin-top:40px}
+.sh{position:sticky;top:150px;align-self:start}
+.sh h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+.sec ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:2.1rem 3.5rem}
+.nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem}
+.nm h3{font-weight:700;font-size:1.02rem;line-height:1.3}
+.nm i{flex:1;min-width:14px;border-bottom:2px dotted var(--ln);transform:translateY(-4px)}
+.pr{margin-left:auto;text-align:right;white-space:nowrap;font-size:.95rem}
+.pr b{font-weight:900;color:var(--gt)}
+.pr small{font-size:.72rem;color:var(--mu)}
+.ds{margin-top:.4rem;font-size:.88rem;line-height:1.6;color:var(--mu);white-space:pre-line}
+.fc{padding:56px 5vw 110px;text-align:center}
+.fc .bt{height:54px;padding:0 2.4rem}
+@media(max-width:480px){.hd .lg{font-size:.88rem;gap:.45rem}.hd .bt{padding:0 .95rem;font-size:.75rem}.wa{width:54px;height:54px}.wa svg{width:26px;height:26px}}
+@media(max-width:860px){
+.hd nav{display:none}
+.hero{grid-template-columns:1fr;padding:96px 5vw 40px}
+.art{order:-1;margin:0 -7vw -1rem}
+.tz,.qs,.loc .in,.mh{grid-template-columns:1fr}
+.tz{gap:2rem}.wrap{padding:68px 5vw}
+.loc .in{gap:2rem}
+.sec{grid-template-columns:1fr;gap:1.6rem;padding:52px 5vw}
+.sh{position:static}
+.qr{border-left:0;border-top:2px solid var(--o);padding:2rem 0 0}
+.mh{padding-top:120px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+<a class="lg" href="#inicio"><svg class="lfs" viewBox="-1 -1 102 130.7"><path class="lp" fill="currentColor" fill-rule="evenodd"/></svg>Empório da Salada</a>
+<nav><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#avaliacoes">Avaliações</a><a href="#endereco">Endereço</a></nav>
+<a class="bt g" id="hb" href="#cardapio">Ver cardápio</a>
+</header>
+
+<main id="home" class="view">
+<section id="inicio" class="hero">
+<svg class="wm lfs" viewBox="-1 -1 102 130.7"><path class="lp" fill="currentColor" fill-rule="evenodd"/></svg>
+<div class="ht">
+<h1 class="u" style="--i:.2s">Salada, grelhado e risoto no Tirol.</h1>
+<p class="u" style="--i:.45s">Desde 2014 servindo comida saudável e saborosa em Natal.<br>Frango, carne, camarão, salmão, atum, tilápia e dourado.</p>
+<div class="ac u" style="--i:.65s"><a class="bt g" href="#cardapio">Ver cardápio</a><a class="bt l" href="https://www.google.com/maps/search/?api=1&query=Av.+Afonso+Pena,+625,+Tirol,+Natal,+RN" target="_blank" rel="noopener">Ver no mapa</a></div>
+<div class="ad u" style="--i:.85s">Av. Afonso Pena, 625<span>Tirol, Natal</span></div>
+</div>
+<div class="art"><svg id="pl" viewBox="-340 -280 680 560" role="img" aria-label="Prato com salada, carne grelhada, tomates e folhas"></svg></div>
+</section>
+
+<section id="cardapioHome" class="wrap"><div class="tz">
+<div><h2>Do wrap ao risoto.</h2><p>Saladas, massas, risotos e pratos grelhados, com opções de molho e acompanhamento. Escolha a proteína e veja os preços.</p><a class="bt dk" href="#cardapio">Abrir cardápio</a></div>
+<div class="cats" id="cats"></div>
+</div></section>
+
+<section id="avaliacoes" class="wrap rev">
+<h2>O que dizem os clientes</h2>
+<div class="qs">
+<figure class="q1 rv"><p>“Tudo ótimo, a comida sempre muito boa! Gosto de absolutamente tudo do cardápio. Atendimento muito bom. Amo ir almoçar e agora jantar também.”</p><figcaption class="au"><span>★★★★★</span>Velita</figcaption></figure>
+<div class="qr">
+<figure class="rv"><p>“Comida sempre excelente! Ambiente tranquilo e ótimo atendimento. Ótima opção de comida saudável e saborosa.”</p><figcaption class="au"><span>★★★★★</span>Sara Caroline Rodrigues</figcaption></figure>
+<figure class="rv"><p>“Maravilhoso, comida excelente, indico demais. A qualidade e atendimento top!”</p><figcaption class="au"><span>★★★★★</span>Vanessa</figcaption></figure>
+</div></div>
+</section>
+
+<section id="endereco" class="wrap loc">
+<svg class="w lfs" viewBox="-1 -1 102 130.7"><path class="lp" fill="currentColor" fill-rule="evenodd"/></svg>
+<div class="in">
+<div><h2><span>Av. Afonso Pena,&nbsp;625</span><span>Tirol, Natal</span></h2><p class="tel">Pedidos e informações pelo WhatsApp (84) 98777-4244.</p></div>
+<div class="ac"><a class="bt dk" href="https://www.google.com/maps/search/?api=1&query=Av.+Afonso+Pena,+625,+Tirol,+Natal,+RN" target="_blank" rel="noopener">Ver no mapa</a><a class="bt ol" href="https://wa.me/5584987774244" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+</div>
+</section>
+</main>
+
+<main id="menu" class="view">
+<section class="mh">
+<svg class="wm lfs" viewBox="-1 -1 102 130.7"><path class="lp" fill="currentColor" fill-rule="evenodd"/></svg>
+<h1>Cardápio</h1>
+<p>Frango, carne, camarão, salmão, atum, tilápia e dourado, além de sobremesas e bebidas.</p>
+</section>
+<nav class="chips" id="chips" aria-label="Seções do cardápio"></nav>
+<div id="cat"></div>
+<div class="fc"><a class="bt dk" href="#inicio">Fechar cardápio</a></div>
+</main>
+
+<footer><a class="lg" href="#inicio"><svg class="lfs" viewBox="-1 -1 102 130.7" style="width:18px;color:var(--o)"><path class="lp" fill="currentColor" fill-rule="evenodd"/></svg>Empório da Salada</a><span>Av. Afonso Pena, 625, Tirol, Natal</span><span>2026 Empório da Salada</span></footer>
+
+<a class="wa" href="https://wa.me/5584987774244?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Emp%C3%B3rio%20da%20Salada." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script>
+const $=s=>document.querySelector(s);
+/* folha da marca */
+const LEAF='M50 0L15 47C4 62 0 72 0 82C0 108 22 128.7 50 128.7C78 128.7 100 108 100 82C100 72 96 62 85 47Z M32 37.6L44.5 24V49.6Z M68 37.6L55.5 24V49.6Z M24.7 47.7L44.5 68V90.5L15.6 63.3Z M75.3 47.7L55.5 68V90.5L84.4 63.3Z M10.8 76L44.5 110V117.3C25 116 11 100 10.8 76Z M89.2 76L55.5 110V117.3C75 116 89 100 89.2 76Z';
+document.querySelectorAll('.lp').forEach(p=>p.setAttribute('d',LEAF));
+
+/* prato animado */
+const P={
+l:c=>`<path d="M0-34C30-24 34 16 0 38C-34 16-30-24 0-34Z" fill="${c}"/><path d="M0-28V34M0 0l-11-12M0 12l12-12" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>`,
+t:()=>`<circle r="15" fill="#d8392b"/><circle cx="-5" cy="-6" r="4" fill="#fff" opacity=".4"/><path d="M0-14l-5-5M0-14l5-5M0-14v-6" stroke="#3f7d34" stroke-width="3" stroke-linecap="round"/>`,
+c:()=>`<circle r="16" fill="#7fae52"/><circle r="12" fill="#d5e7a8"/><g fill="#a9c97a"><circle cx="-4" cy="-3" r="1.8"/><circle cx="4" cy="-4" r="1.8"/><circle cy="5" r="1.8"/><circle cx="-6" cy="4" r="1.5"/><circle cx="6" cy="4" r="1.5"/></g>`,
+k:()=>`<rect x="-10" y="-10" width="20" height="20" rx="4" fill="#d9a441"/><path d="M-5-3h4M2 2h4" stroke="#b8821f" stroke-width="2"/>`,
+m:()=>`<rect x="-38" y="-18" width="76" height="36" rx="17" fill="#6e3220"/><rect x="-32" y="-13" width="64" height="26" rx="12" fill="#a2543a"/><path d="M-17-11l8 22M-2-11l8 22M13-11l8 22" stroke="#4a1f12" stroke-width="3" stroke-linecap="round"/>`,
+p:()=>`<circle r="11" fill="#f1e2b6"/><circle r="6" fill="#dcc88c"/>`
+};
+const G='#3f7d34',G2='#5fa043',G3='#2f6b2c';
+/* [tipo,cor,x,y,rot,atraso] */
+const FL=[['l',G2,-285,-150,-30,.9],['t','',275,-170,0,1],['c','',290,135,0,1.1],['k','',-295,170,20,1.2],['l',G3,262,-10,60,1.3],['t','',-262,15,0,1.4],['c','',-105,-242,0,1.5],['k','',135,238,-15,1.6],['l',G2,205,212,40,1.7],['l',G,-210,-218,-70,1.8]];
+const ON=[['l',G,-62,-22,-40,1.3],['l',G,50,-62,30,1.4],['l',G2,-22,52,100,1.5],['l',G2,-90,32,-80,1.55],['l',G,32,42,150,1.6],['l',G2,-32,-78,20,1.65],['l',G3,-5,-12,15,1.7],['m','',52,-32,-20,1.9],['m','',64,8,-8,2.05],['m','',54,48,8,2.2],['t','',-88,-58,0,2.3],['t','',-38,-6,0,2.4],['t','',-102,52,0,2.5],['t','',6,78,0,2.6],['c','',-22,-62,0,2.35],['c','',-72,10,0,2.45],['c','',16,-92,0,2.55],['p','',-48,42,0,2.65],['p','',-8,22,0,2.7],['k','',-62,-36,20,2.75],['k','',-20,84,-20,2.8]];
+const pc=(a,m)=>`<g class="${m}" style="--x:${m=='d'?a[2]*1.35:a[2]}px;--y:${m=='d'?a[3]*1.35:a[3]}px;--r:${a[4]}deg;--t:${(a[5]*.5).toFixed(2)}s"><g><g transform="scale(${m=='d'?1.3:1})">${P[a[0]](a[1])}</g></g></g>`;
+$('#pl').innerHTML=`${FL.map(a=>pc(a,'f')).join('')}
+<ellipse cy="205" rx="215" ry="28" fill="#000" opacity=".25"/>
+<g class="plate"><circle r="190" fill="#efe9d6"/><circle r="177" fill="#fff"/><circle r="177" fill="none" stroke="#c8a04a" stroke-width="3"/><circle r="128" fill="none" stroke="#efe9d6" stroke-width="2"/></g>
+${ON.map(a=>pc(a,'d')).join('')}
+`;
+
+/* cardápio */
+const S='Escolha o seu molho: tomate caseiro, bechamel, gorgonzola ou pesto.',s=d=>d+'\n'+S;
+const PA='Opções disponíveis para acompanhamento: spaghetti de legumes, linguine tradicional, nhoque de batata doce (todos servidos com molho de tomate caseiro) ou arroz à grega e purê.';
+const W=p=>`Pão folha integral, mix de folhas, ${p} grelhado, creme de ricota, tomate assado, palmito, queijo mussarela e maionese caseira.`;
+const M=p=>`Mix de folhas, ${p} grelhado, palmito, tomate assado, cenoura refogada, uva passas, ovo de codorna, penne sem glúten ao molho pesto, queijo parmesão ralado e croutons.`;
+const AT='Filé de atum selado em crosta de gergelins servido com ',SW='Filé de salmão grelhado e finalizado com molho sweet chilli servido com ';
+const RB=(a,b)=>`Risoto feito com arroz arbóreo, queijo parmesão${a} servido com ${b}`;
+const D=[
+['frango','Frango',[
+['Frango com batata doce rústica','Filé de frango grelhado servido com batata doce rústica assada e redução de aceto balsâmico.','42'],
+['Wrap de frango',W('filé de frango'),'46'],
+['Salada de salpicão de frango','Mix de folhas, filé de frango desfiado, pimentões coloridos, palmito, maçã verde, uva passas, salsa e batata palha. Adição de maionese, mostarda e creme de leite no preparo do salpicão.','46'],
+['Salada de frango com massa',M('filé de frango'),'46'],
+['Salada de frango mexicana','Mix de folhas, filé de frango grelhado ao molho pesto, guacamole, tomate assado e batata doce rústica assada.','48'],
+['Frango com legumes','Filé de frango grelhado e finalizado com redução de laranja, servido com arroz de brócolis e caponata de berinjela e abobrinha.','48'],
+['Massa de frango','Filé de frango grelhado servido com massa a sua escolha e finalizado com tomate assado e queijo parmesão ralado.','48/Grelhado,50/Empanado'],
+['Frango a parmegiana',PA,'48/Individual,136/Família'],
+['Risoto ao pesto com frango recheado','Risoto feito com arroz arbóreo e queijo parmesão ao pesto de manjericão servido com frango crocante recheado com queijo muçarela e tomate assado.','56'],
+['Sanduíche natural de frango','Sanduíche de pão sírio, mix de folhas, patê de frango e geleia de frutas vermelhas.','35']]],
+['carne','Carne',[
+['Carne de sol com batata doce rústica','Patinho de sol grelhado servido com batata doce rústica assada e redução de aceto balsâmico.','48'],
+['Salada sertaneja','Mix de folhas, patinho de sol grelhado, tomate assado, cenoura refogada, cebola roxa marinada, queijo coalho empanado, castanha e cebolinha.','50'],
+['Wrap de filé mignon',W('filé mignon'),'54'],
+['Salada de filé com massa',M('filé mignon'),'54'],
+['Short rib empório','Short rib grelhado servido com arroz de brócolis, vinagrete de manga, farofa crocante e banana empanada.','72'],
+['Filé mignon com legumes','Medalhão de filé mignon grelhado servido com arroz de brócolis, tomate assado e legumes cozidos.','60'],
+['Filé mignon ao molho gorgonzola','Medalhão de filé mignon grelhado ao molho gorgonzola servido com purê de batata doce, tomate assado e legumes cozidos.','64'],
+['Filé mignon ao molho dijon','Medalhão de filé mignon grelhado ao molho de mostarda dijon servido com maionese de batata inglesa, tomate assado e farofa crocante de castanha.','64'],
+['Filé mignon ao molho roti','Medalhão de filé mignon grelhado ao molho roti servido com arroz à piamontese ou com linguine tradicional ao molho bechamel.','64'],
+['Lasanha de berinjela com carne moída ao pomodoro','Lasanha de berinjela com carne light moída e gratinada com queijo mussarela.','58'],
+['Fettuccine negro ao bechamel com filé mignon grelhado','Medalhão de filé mignon grelhado servido com massa fresca de fettuccine negro ao molho bechamel e finalizado com queijo parmesão ralado.','64'],
+['Ravioli de brie e damasco ao bechamel com filé mignon grelhado','Filé mignon grelhado em tiras servido com ravioli recheado com queijo brie e creme de damasco ao molho bechamel e finalizado com queijo parmesão ralado.','64'],
+['Filé mignon com nhoque de batata doce',s('Filé mignon grelhado em tiras servido com nhoque de batata doce e finalizado com queijo parmesão ralado.'),'64'],
+['Filé mignon com nhoque de banana da terra',s('Filé mignon grelhado em tiras servido com nhoque de banana da terra e finalizado com queijo parmesão ralado.'),'64'],
+['Filé mignon a parmegiana',PA,'62/Individual,180/Família'],
+['Risoto de parmesão com medalhão de filé mignon',RB('','medalhão de filé mignon grelhado e finalizado com parmesão ralado.'),'64'],
+['Risoto de filé mignon ao funghi',RB('','filé mignon grelhado em tiras e funghi.'),'64']]],
+['camarao','Camarão',[
+['Wrap de camarão',W('filé de camarão'),'56'],
+['Salada de camarão','Mix de folhas, filé de camarão grelhado, tomate assado, cenoura refogada, brócolis, castanhas, mussarela de búfula e croutons.','58'],
+['Salada de camarão com massa',M('filé de camarão'),'58'],
+['Salada de camarão mexicana','Mix de folhas, filé de camarão grelhado, guacamole, tomate assado, lascas de manga e croutons.','58'],
+['Camarão teriaky','Filé de camarão grelhado e finalizado com molho dijon servido com tepan de legumes, arroz japonês e maionese caseira. Acompanha redução de balsâmico.','62'],
+['Camarão com nhoque de batata doce',s('Filé de camarão grelhado servido com nhoque de batata doce e finalizado com tomate assado e mussarela de búfula.'),'64'],
+['Massa de camarão',s('Filé de camarão grelhado servido com massa a sua escolha e finalizado com tomate assado e queijo parmesão ralado.'),'60'],
+['Fettuccine negro com camarão ao pomodoro','Filé de camarão grelhado servido com massa fresca de fettuccine negro ao molho pomodoro e finalizado com tomate assado e queijo parmesão ralado.','64'],
+['Ravioli de camarão',s('Filé de camarão grelhado servido com ravioli de espinafre com recheio de tomate seco e creme de ricota e finalizado com queijo parmesão ralado.'),'64'],
+['Camarão a parmegiana',PA,'62/Individual,180/Família'],
+['Risoto de limão siciliano com camarão',RB(', limão siciliano','camarão grelhado e finalizado com parmesão ralado.'),'66'],
+['Risoto ao pesto com camarão crocante',RB(' e pesto de manjericão','camarão empanado e finalizado com parmesão ralado.'),'68']]],
+['salmao','Salmão',[
+['Wrap de salmão','Pão folha integral, mix de folhas, filé de salmão em cubos grelhado, creme de ricota, tomate assado, palmito, queijo mussarela e maionese caseira.','56'],
+['Salada de salmão','Mix de folhas, filé de salmão grelhado e finalizado com molho sweet chilli, cenoura refogada, brócolis refogado, tomate assado, palmito e croutons.','60'],
+['Salada de salmão com massa','Mix de folhas, filé de salmão grelhado e finalizado com molho sweet chilli, palmito, tomate assado, cenoura refogada, uva passas, ovo de codorna, penne sem glúten ao molho pesto, queijo parmesão ralado e croutons.','62'],
+['Salada de salmão mexicana','Mix de folhas, guacamole, tartare de salmão, tomate assado, lascas de manga e croutons.','58'],
+['Salmão empório',SW+'mix de quinoa refogada e batata doce rústica.','66'],
+['Salmão teriaky',SW+'tepan de legumes, arroz japonês e maionese caseira. Acompanha redução de balsâmico.','68'],
+['Salmão a belle meunieré','Filé de salmão grelhado e finalizado com champignon, alcaparras, cebola roxa e tomate assado servido com guacamole e purê de banana da terra.','68'],
+['Salmão com legumes',SW+'mix de quinoa refogada e mix de legumes cozidos.','68'],
+['Massa com salmão',s('Filé de salmão em cubos grelhado servido com massa a sua escolha e finalizado com tomate assado e queijo parmesão ralado.'),'66'],
+['Salmão com nhoque de batata doce',s('Filé de salmão grelhado servido com nhoque de batata doce e finalizado com queijo parmesão ralado.'),'68'],
+['Risoto de limão siciliano com salmão',RB(', limão siciliano','salmão grelhado e finalizado com parmesão ralado.'),'68']]],
+['atum','Atum',[
+['Salada de atum em crosta de gergelins','Mix de folhas, filé de atum selado em crosta de gergelins, cenoura refogada, couve flor refogado, brócolis refogado, tomate assado e croutons.','54'],
+['Atum empório',AT+'purê de banana da terra, brócolis refogado e tomate assado.','58'],
+['Atum teriaky',AT+'tepan de legumes, arroz japonês e maionese caseira. Acompanha redução de balsâmico.','58'],
+['Atum tropical',AT+'mix de quinoa com manga e cebola roxa e finalizado com tomate assado e redução de balsâmico.','58'],
+['Atum com legumes',AT+'mix de quinoa refogada e mix de legumes cozidos.','58'],
+['Atum com maionese de batata',AT+'maionese de batata inglesa e tomate assado.','58']]],
+['tilapia','Tilápia',[
+['Filé de tilápia com batata doce rústica','Filé de tilápia grelhada e finalizada com molho pesto servido com batata doce rústica assada e redução de aceto balsâmico.','50'],
+['Tilápia empório','Filé de tilápia grelhada e finalizada com molho pesto servida com arroz de brócolis e legumes cozidos.','56'],
+['Tilápia ao pesto','Filé de tilápia grelhada e finalizada com molho pesto servida com purê de jerimum e spaghetti de legumes ao pesto.','56'],
+['Tilápia a belle meunieré','Filé de tilápia grelhada e finalizada com champignon, alcaparras, tomate assado e cebola roxa servido com purê de banana da terra e legumes cozidos.','56'],
+['Risoto de tomate com tilápia crocante',RB(', molho de tomate caseiro,','filé de tilápia crocante, tomate assado e finalizado com molho pesto e parmesão.'),'60']]],
+['dourado','Dourado',[
+['Dourado empório','Filé de dourado grelhado e finalizado com creme de alho poró servido com purê de batata doce e legumes cozidos.','60'],
+['Dourado a belle meunieré','Filé de dourado grelhado e finalizado com champignon, alcaparras, tomate assado e cebola roxa servido com arroz de brócolis e legumes cozidos.','60'],
+['Risoto de alho poró com filé de dourado',RB(' e alho poró','filé de dourado grelhado e finalizado com creme de alho poró.'),'64']]],
+['sobremesas','Sobremesas',[
+['Brigadeiro de aveia','Brigadeiro feito com leite condensado e creme de leite zero lactose, biomassa de banana e aveia.','6'],
+['Brigadeiro de colher','','15'],
+['Pudim de leite condensado','','16'],
+['Wrap de banana com chocolate','Pão folha integral, ganache de chocolate belga meio amargo e banana fatiadas.','46'],
+['Mousse proteico de chocolate com castanha','Mousse proteico de chocolate belga meio amargo com castanha.','18'],
+['Brownie com sorvete','Brownie sem glúten, feito com chocolate belga meio amargo e castanha, servido com sorvete de creme.','32'],
+['Rabanada uruguaia com sorvete','Rabanada com doce de leite argentino e sorvete de creme.','30/Individual,56/Duplo'],
+['Cheesecake de morango','Cheesecake de cream cheese com recheio de morango.','25'],
+['Cheesecake de doce de leite','Cheesecake de cream cheese com recheio de doce de leite argentino.','28']]],
+['bebidas','Bebidas',[
+['Café expresso','','12'],['Água mineral sem gás','','6'],['Água mineral com gás','','6'],['Refrigerantes','','8'],['Schweppes citrus','','12'],
+['Sucos especial','Consultar sabores disponíveis.','16'],
+['Cerveja long neck Heineken','','15'],['Cerveja long neck Stella Artois','','15'],['Cerveja long neck Baden Baden','','28']]]
+];
+const pr=c=>c.split(',').map(x=>{const[v,l]=x.split('/');return `<b>R$ ${v}</b>${l?` <small>${l}</small>`:''}`}).join(' &nbsp;');
+$('#cat').innerHTML=D.map(([id,n,it])=>`<section class="sec" id="s-${id}"><div class="sh"><h2>${n}</h2></div><ul>${it.map(([a,b,c])=>`<li><div class="nm"><h3>${a}</h3><i></i><span class="pr">${pr(c)}</span></div>${b?`<p class="ds">${b}</p>`:''}</li>`).join('')}</ul></section>`).join('');
+$('#chips').innerHTML=D.map(([id,n])=>`<button data-s="${id}">${n}</button>`).join('');
+$('#cats').innerHTML=D.map(([id,n])=>`<a href="#cardapio" data-s="${id}">${n}</a>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)$('#s-'+b.dataset.s).scrollIntoView({behavior:'instant'})};
+const chips=[...document.querySelectorAll('#chips button')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=chips.find(b=>'s-'+b.dataset.s===e.target.id);chips.forEach(b=>b.classList.toggle('a',b===c));c.parentNode.scrollTo({left:c.offsetLeft-24,behavior:'smooth'})}}),{rootMargin:'-35% 0px -60% 0px'});
+document.querySelectorAll('.sec').forEach(x=>spy.observe(x));
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');rvo.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach((x,i)=>{x.style.transitionDelay=i*.15+'s';rvo.observe(x)});
+
+/* rotas */
+let cur=null,pend=null;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ e.preventDefault();const h=a.getAttribute('href');pend=a.dataset.s||null;
+ if(location.hash!==h)location.hash=h;
+ route()
+});
+function swap(to){
+ const hb=$('#hb');hb.textContent=to==='menu'?'Fechar cardápio':'Ver cardápio';hb.setAttribute('href',to==='menu'?'#inicio':'#cardapio');
+ $('#home').classList.toggle('on',to==='home');$('#menu').classList.toggle('on',to==='menu');cur=to;
+ scrollTo({top:0,behavior:'instant'});after()
+}
+function after(){
+ setTimeout(()=>{const p=pend,id=p?'s-'+p:location.hash.slice(1);pend=null;const e=id&&id!=='cardapio'&&document.getElementById(id);if(e)e.scrollIntoView({behavior:p?'instant':'smooth'})},30)
+}
+function route(){const to=location.hash==='#cardapio'?'menu':'home';to!==cur?swap(to):after()}
+addEventListener('hashchange',route);
+swap(location.hash==='#cardapio'?'menu':'home');
+document.body.classList.add('go');
+</script>
+</body>
+</html>
